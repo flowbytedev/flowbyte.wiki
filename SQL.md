@@ -1,6 +1,10 @@
+Certainly! Here’s an updated version of the documentation incorporating how a user can use the `MSSQL` class as part of the `flowbyte` package.
+
+---
+
 # MSSQL Database Handler Documentation
 
-This documentation provides an overview of the `MSSQL` class which is used to interact with an MSSQL database. The class supports operations such as connecting to the database, checking database existence, executing queries, and updating data.
+This documentation provides an overview of the `MSSQL` class within the `flowbyte` package. This class is used for interacting with Microsoft SQL Server databases and is designed to facilitate common database operations such as connecting, querying, and updating data.
 
 ## Table of Contents
 
@@ -12,6 +16,7 @@ This documentation provides an overview of the `MSSQL` class which is used to in
   - [Data Operations](#data-operations)
   - [Updating Data](#updating-data)
   - [Updating from Table](#updating-from-table)
+- [Usage with Flowbyte](#usage-with-flowbyte)
 - [Dependencies](#dependencies)
 
 ## Class Definitions
@@ -64,7 +69,7 @@ Creates a new database.
 
 **Remarks:**
 
-- This method executes a SQL command to create a database. Ensure that the `connection` attribute is valid and connected before calling this method.
+- Ensure the `connection` attribute is valid and connected before calling this method.
 
 #### `schema_exists(self, schema_name)`
 
@@ -164,6 +169,72 @@ Updates records in a target table from a source table based on provided keys.
 
 - Assumes column names in the DataFrame match those in the target and source tables.
 
+## Usage with Flowbyte
+
+To use the `MSSQL` class as part of the `flowbyte` package, follow these steps:
+
+1. **Install the `flowbyte` package** if you haven't already. You can typically do this via pip:
+   ```bash
+   pip install flowbyte
+   ```
+
+2. **Import the `MSSQL` class from the `flowbyte` package**:
+   ```python
+   from flowbyte import sql
+   ```
+
+3. **Create an instance of the `MSSQL` class** with your database connection details:
+   ```python
+   mssql_connection = sql.MSSQL(
+       connection_type="sqlalchemy",
+       host="your_host",
+       database="your_database",
+       username="your_username",
+       password="your_password",
+       driver="your_odbc_driver"
+   )
+   ```
+
+4. **Connect to the database**:
+   ```python
+   mssql_connection.connect()
+   ```
+
+5. **Perform database operations**. For example, to fetch data:
+   ```python
+   df = mssql_connection.get_data(
+       query="SELECT * FROM your_table",
+       chunksize=5000,
+       category_columns=["category_column"],
+       bool_columns=["boolean_column"],
+       float_columns=["float_column"]
+   )
+   ```
+
+6. **Insert data into a table**:
+   ```python
+   mssql_connection.insert_data(
+       schema="your_schema",
+       table_name="your_table",
+       insert_records=df
+   )
+   ```
+
+7. **Update records**:
+   ```python
+   mssql_connection.update_data(
+       schema_name="your_schema",
+       table_name="your_table",
+       update_records=[{"id": 1, "value": "new_value"}],
+       keys=["id"]
+   )
+   ```
+
+8. **Disconnect from the database**:
+   ```python
+   mssql_connection.disconnect()
+   ```
+
 ## Dependencies
 
 - **`pyodbc`**: Required for ODBC connections.
@@ -174,3 +245,7 @@ Updates records in a target table from a source table based on provided keys.
 - **`datetime`**: Required for date and time operations.
 
 Ensure these libraries are installed in your environment to utilize the `MSSQL` class effectively.
+
+---
+
+This updated documentation provides a comprehensive guide on how to integrate the `MSSQL` class with the `flowbyte` package and perform various database operations.
